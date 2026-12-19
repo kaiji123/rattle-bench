@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group tickets · Rattle vs C</title>
+<style>
+body{font:18px system-ui;color:#192f29;background:#f4f2eb;margin:10vh auto;padding:1rem;max-width:36rem}
+h1{font-size:clamp(2.5rem,9vw,4rem);letter-spacing:-.06em;margin:.3em 0}
+small{letter-spacing:.16em;font-weight:bold;color:#805331}
+form,article{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid #bec4ba}
+input,button{font:inherit;padding:.7rem;border-radius:.4rem;border:1px solid #7e918a}
+button{background:#145647;color:white;cursor:pointer} output{margin-left:auto;font-size:1.6rem;font-weight:bold}
+</style>
+<small>BOX OFFICE / 01</small>
+<h1>Group tickets</h1>
+<p>Tickets are $10 each. Book 10 or more and everyone pays $8.</p>
+<form><label>Seats <input type="number" required value="10" min="1" max="100"></label>
+<button>Compare totals</button></form>
+<section aria-live="polite">
+<article>C · GCC <output id="c"></output></article>
+<article>Rattle <output id="rt"></output></article></section>
+<script>
+const form=document.querySelector('form');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const seats=form.querySelector('input').valueAsNumber;
+  form.querySelector('button').disabled=true;
+  await Promise.all(['c','rt'].map(async lang=>{
+    const total=document.getElementById(lang);
+    try {
+      const res=await fetch('/'+lang+'?seats='+seats);
+      if(!res.ok) throw Error();
+      total.value='$'+((await res.json()).cents/100).toFixed(2);
+    } catch {total.value='Unavailable'}
+  }));
+  form.querySelector('button').disabled=false;
+};
+form.requestSubmit();
+</script></html>

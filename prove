@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+core=out/cache/library/core/core.contracts
+"$RTC" interface --crate-name core --library-crates core --output out/core.rti \
+  --codegen-output out/core.rtc "$RATTLE_ROOT/library/core/src/lib.rt"
+python3 logic.py >out/args
+logic=()
+while read -r flag path; do logic+=("$flag" "$path"); done <out/args
+check_rate() {
+  "$RTC" theorem --antt Lib.antt=Lib.antt --crate-name rate \
+    --output "$1.theorem" --library-crates core --interface out/core.rti \
+    --codegen-interface out/core.rtc --contracts "$core" --logic-hashes out/hashes \
+    "${logic[@]}" --checked-logic out/cache/bazel/checked_logic "$2"
+}
+check_rate out/good rate.rt
+sed 's/>= 10/> 10/' rate.rt >out/wrong.rt
+if check_rate out/bad out/wrong.rt >proof.txt 2>&1; then
+  echo "Unexpected proof success" >&2
+  exit 1
+fi
+grep 'goal returns' proof.txt

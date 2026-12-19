@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+mkdir -p out
+cd out
+if [[ ! -d upstream ]]; then
+  git clone --depth 1 https://github.com/anthropics/rattle.git upstream
+fi
+rev=3237c1496bb7566637d2bacf51c67d8c984d4e56
+if [[ $(git -C upstream rev-parse HEAD) != "$rev" ]]; then
+  git -C upstream fetch --depth 1 origin "$rev"
+  git -C upstream checkout --detach "$rev"
+fi
+url=https://github.com/suryarajendhran/rattle-builds/releases/download/rattle-3237c1496
+bin=rattle-x86_64-unknown-linux-musl
+for file in "$bin.tar.gz" checked.tar.gz; do
+  if [[ ! -f "$file" ]]; then
+    curl -fsSL --retry 3 -o "$file.part" "$url/$file"
+    mv "$file.part" "$file"
+  fi
+done
+sha256sum -c ../checksums
+tar xf "$bin.tar.gz" "$bin/rattle"
+python3 ../extract.py

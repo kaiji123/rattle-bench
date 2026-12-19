@@ -1,0 +1,6 @@
+#[total]
+pub fn rate(seats: u64) -> u64
+    ensures { seats ≡ 10 → result ≡ 800 }
+{
+    if seats >= 10 { 800 } else { 1000 }
+}

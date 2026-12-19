@@ -1,0 +1,59 @@
+boundary c exit 0
+
+10 seats: got 10000, expected 8000
+
+boundary rt exit 0
+note: this build checks no proof, so no theorem covers it
+
+10 seats: got 10000, expected 8000
+
+name c exit 1
+out/name.c: In function ‘quote’:
+out/name.c:7:21: error: ‘seat’ undeclared (first use in this function); did you mean ‘seats’?
+    7 |     return seats * (seat >= 10 ? 800 : 1000);
+      |                     ^~~~
+      |                     seats
+out/name.c:7:21: note: each undeclared identifier is reported only once for each function it appears in
+out/name.c:8:1: error: control reaches end of non-void function [-Werror=return-type]
+    8 | }
+      | ^
+cc1: all warnings being treated as errors
+
+name rt exit 1
+error: nothing named `seat` is in scope
+ --> out/name.rt:4:16
+  |
+4 |     seats * if seat >= 10 { 800 } else { 1000 }
+  |                ^^^^
+
+found 1 error
+
+type c exit 1
+out/type.c: In function ‘quote’:
+out/type.c:7:41: error: pointer/integer type mismatch in conditional expression [-Wint-conversion]
+    7 |     return seats * (seats >= 10 ? "800" : 1000);
+      |                                         ^
+out/type.c:7:18: error: invalid operands to binary * (have ‘uint64_t’ {aka ‘long unsigned int’} and ‘char *’)
+    7 |     return seats * (seats >= 10 ? "800" : 1000);
+      |                  ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         char *
+out/type.c:8:1: error: control reaches end of non-void function [-Werror=return-type]
+    8 | }
+      | ^
+cc1: all warnings being treated as errors
+
+type rt exit 1
+error: `u64` doesn't implement `Mul<&str>`
+ --> out/type.rt:4:5
+  |
+4 |     seats * if seats >= 10 { "800" } else { 1000 }
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: expected `&str`, found `i32`
+ --> out/type.rt:4:43
+  |
+4 |     seats * if seats >= 10 { "800" } else { 1000 }
+  |                                           ^^^^^^^^
+
+found 2 errors

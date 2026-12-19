@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+case "$1" in
+c) exec gcc -std=c11 -Wall -Wextra -Werror -O3 "$2" -o "$3";;
+rt)
+lib=${RATTLE_ROOT:?set RATTLE_ROOT to the upstream rattle subdirectory}/library
+exec "${RTC:-$RATTLE_ROOT/build/rattle}" build --unproved -O3 --crate-name app --output "$3" \
+ --library-crates core,os,access,heap,global,alloc,std \
+ core=$lib/core/src/lib.rt os=$lib/os/src/lib.rt,core access=$lib/access/src/lib.rt,core,os \
+ heap=$lib/heap/src/lib.rt,core,access,os global=$lib/global/src/lib.rt,core \
+ alloc=$lib/alloc/src/lib.rt,core,global std=$lib/std/src/lib.rt,core,access,alloc,global,heap,os \
+ app="$2",core,std;;
+*) exit 2;;
+esac

@@ -1,0 +1,30 @@
+error: `rate` has goals that its tactic doesn't prove
+ --> out/wrong.rt:2:1
+  |
+2 | pub fn rate(seats: u64) -> u64
+  | ^
+      this-call : ThisCall
+      args : { seats : ℕ; }
+      ranges : { seats : args.seats < (2 ^ 64); }
+      if-seats-gt10 : { value : ℕ; branch :
+      | inl way
+        if-seats-gt10 : { is : 10 < args.seats; }
+        value-is : if-seats-gt10.value ≡ 800
+      | inr way
+        if-seats-gt10 : { is : args.seats ≤ 10; }
+        value-is : if-seats-gt10.value ≡ 1000
+      }
+      ranges-if-seats-gt10 : { value : if-seats-gt10.value < (2 ^ 64); }
+    goal returns, line 5 : ⟦seats ≡ 10 → result ≡ 800⟧ where seats = args.seats, result = if-seats-gt10.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-seats-gt10.value 800`, at `known.if-seats-gt10.value` = `1000`, `known.args.seats` = `10`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.rate.crate.needs use rate-returns-goal
+      pub rate-returns {𝓁} : rate-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      rate-returns known = grind_qf
+
+found 1 error
