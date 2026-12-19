@@ -4,6 +4,8 @@ A ticket costs $10, or $8 per person for groups of ten or more. A shared Python 
 
 ## One local run
 
+![Rattle took longer to compile and produced a larger binary. Its median request and batch times were lower.](chart.svg)
+
 Median elapsed time in milliseconds, x86-64 Linux, GCC 14.2.0, both at -O3. See [raw samples](results.json).
 
 | Measurement | C | Rattle |
@@ -37,6 +39,7 @@ Use an isolated x86-64 Linux machine with AVX2, Bash, Python 3.12, GCC, Git, cur
 ./setup                 # fetch source, compiler and proof cache
 source env.sh           # repeat in each shell
 python3 bench.py        # build workers, check endpoints, write results.json
+python3 chart.py        # refresh the README chart from results.json
 python3 bugs.py         # generate mutants and diagnostics.txt
 ./prove                 # prove rate, expect mutant rejection and write proof.txt
 python3 server.py       # open http://127.0.0.1:8080/

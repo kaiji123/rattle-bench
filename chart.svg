@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680">
+<title>Rattle and C ticket benchmark. Shorter bars are better.</title>
+<rect width="960" height="680" fill="#f7f6ef" rx="16"/>
+<text x="36" y="50" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#162f38" text-anchor="start">Rattle vs C</text>
+<text x="923" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#48636b" text-anchor="end">GROUP TICKETS   /   x86-64 LINUX</text>
+<text x="36" y="84" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#162f38" text-anchor="start">Shorter is better. Each pair starts at zero and has its own scale.</text>
+<path d="M36 118h888" stroke="#c2cfc9"/>
+<text x="36" y="170" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#162f38" text-anchor="start">Build and link</text>
+<text x="36" y="199" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#48636b" text-anchor="start">Median of 5 runs</text>
+<text x="340" y="166" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#3858a6" text-anchor="end">C</text>
+<rect x="358" y="147" width="13.89" height="25" rx="3" fill="#3858a6"/>
+<text x="924" y="167" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">97.30 ms</text>
+<text x="340" y="209" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#007563" text-anchor="end">Rattle</text>
+<rect x="358" y="190" width="386.00" height="25" rx="3" fill="#007563"/>
+<text x="924" y="210" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">2,704.15 ms</text>
+<path d="M36 246h888" stroke="#c2cfc9"/>
+<text x="36" y="298" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#162f38" text-anchor="start">Local HTTP request</text>
+<text x="36" y="327" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#48636b" text-anchor="start">Median of 101 runs</text>
+<text x="340" y="294" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#3858a6" text-anchor="end">C</text>
+<rect x="358" y="275" width="386.00" height="25" rx="3" fill="#3858a6"/>
+<text x="924" y="295" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">2.71 ms</text>
+<text x="340" y="337" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#007563" text-anchor="end">Rattle</text>
+<rect x="358" y="318" width="252.06" height="25" rx="3" fill="#007563"/>
+<text x="924" y="338" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">1.77 ms</text>
+<path d="M36 374h888" stroke="#c2cfc9"/>
+<text x="36" y="426" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#162f38" text-anchor="start">20 million quotes</text>
+<text x="36" y="455" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#48636b" text-anchor="start">Median of 11 runs</text>
+<text x="340" y="422" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#3858a6" text-anchor="end">C</text>
+<rect x="358" y="403" width="386.00" height="25" rx="3" fill="#3858a6"/>
+<text x="924" y="423" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">52.06 ms</text>
+<text x="340" y="465" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#007563" text-anchor="end">Rattle</text>
+<rect x="358" y="446" width="270.38" height="25" rx="3" fill="#007563"/>
+<text x="924" y="466" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">36.47 ms</text>
+<path d="M36 502h888" stroke="#c2cfc9"/>
+<text x="36" y="554" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#162f38" text-anchor="start">Executable size</text>
+<text x="36" y="583" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#48636b" text-anchor="start">On disk</text>
+<text x="340" y="550" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#3858a6" text-anchor="end">C</text>
+<rect x="358" y="531" width="38.47" height="25" rx="3" fill="#3858a6"/>
+<text x="924" y="551" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">16,008 bytes</text>
+<text x="340" y="593" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#007563" text-anchor="end">Rattle</text>
+<rect x="358" y="574" width="386.00" height="25" rx="3" fill="#007563"/>
+<text x="924" y="594" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#162f38" text-anchor="end">160,616 bytes</text>
+<text x="36" y="655" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#162f38" text-anchor="start">Both workers use -O3. Rattle builds skip proofs. HTTP includes process startup.</text>
+</svg>
